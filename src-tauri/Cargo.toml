@@ -1,0 +1,25 @@
+[package]
+name = "launchoverlay"
+version = "0.1.0"
+description = "Global shortcut radial launcher overlay"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "launchoverlay_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.5", features = [] }
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2.2.0", features = ["tray-icon"] }
+thiserror = "2.0"
+open = "5.3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", windows))'.dependencies]
+tauri-plugin-autostart = "2.2.0"
+tauri-plugin-global-shortcut = "2.2.0"
+
